@@ -1,0 +1,26 @@
+# Database
+psycopg[binary]
+alembic>=1.13,<2.0
+SQLAlchemy>=2.0,<3.0
+
+# Backend Framework
+fastapi
+uvicorn[standard]
+
+# Validation and Configuration
+pydantic>=2,<3
+pydantic-settings
+
+# HTTP Client for LLM API
+httpx
+
+# File Upload
+python-multipart
+
+# Testing
+pytest
+pytest-asyncio
+httpx
+
+# Environment
+python-dotenv
