@@ -1,7 +1,16 @@
-"""SQLAlchemy base metadata used by application models and Alembic."""
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from app.core.config import settings
 
-from sqlalchemy.orm import DeclarativeBase
-
+engine = create_engine(settings.DATABASE_URL, echo=settings.DEBUG, pool_pre_ping=True)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 class Base(DeclarativeBase):
-    """Base class for all SQLAlchemy models."""
+    pass
+
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()

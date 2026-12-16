@@ -20,7 +20,6 @@ python-multipart
 # Testing
 pytest
 pytest-asyncio
-httpx
 
 # Environment
 python-dotenv
