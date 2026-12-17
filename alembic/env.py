@@ -1,69 +1,30 @@
-"""Alembic migration environment."""
-
 from logging.config import fileConfig
-import os
-
+from sqlalchemy import engine_from_config
+from sqlalchemy import pool
 from alembic import context
-from sqlalchemy import engine_from_config, pool
-
+from app.core.config import settings
 from app.core.database import Base
-from app.modules.clients import models as _clients_models  # noqa: F401
-from app.modules.colis import models as _colis_models  # noqa: F401
-from app.modules.destinataires import models as _destinataires_models  # noqa: F401
-from app.modules.livreurs import models as _livreurs_models  # noqa: F401
-from app.modules.tracking import models as _tracking_models  # noqa: F401
-from app.modules.zones import models as _zones_models  # noqa: F401
-
+import app.models
 
 config = context.config
-
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# DATABASE_URL takes precedence over the local SQLite URL in alembic.ini.
-database_url = os.getenv("DATABASE_URL")
-if database_url:
-    # ConfigParser treats percent signs as interpolation markers.
-    config.set_main_option("sqlalchemy.url", database_url.replace("%", "%%"))
-
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL.replace("%", "%%"))
 target_metadata = Base.metadata
 
-
 def run_migrations_offline() -> None:
-    """Run migrations without creating a database connection."""
     url = config.get_main_option("sqlalchemy.url")
-    context.configure(
-        url=url,
-        target_metadata=target_metadata,
-        literal_binds=True,
-        dialect_opts={"paramstyle": "named"},
-        compare_type=True,
-        render_as_batch=url.startswith("sqlite"),
-    )
-
+    context.configure(url=url, target_metadata=target_metadata, literal_binds=True, dialect_opts={"paramstyle": "named"}, compare_type=True,)
     with context.begin_transaction():
         context.run_migrations()
 
-
 def run_migrations_online() -> None:
-    """Run migrations using a live database connection."""
-    connectable = engine_from_config(
-        config.get_section(config.config_ini_section, {}),
-        prefix="sqlalchemy.",
-        poolclass=pool.NullPool,
-    )
-
+    connectable = engine_from_config(config.get_section(config.config_ini_section, {}), prefix="sqlalchemy.", poolclass=pool.NullPool,)
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection,
-            target_metadata=target_metadata,
-            compare_type=True,
-            render_as_batch=connection.dialect.name == "sqlite",
-        )
-
+        context.configure(connection=connection, target_metadata=target_metadata, compare_type=True,)
         with context.begin_transaction():
             context.run_migrations()
-
 
 if context.is_offline_mode():
     run_migrations_offline()
