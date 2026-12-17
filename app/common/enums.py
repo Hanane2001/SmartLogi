@@ -1,15 +1,13 @@
 from enum import Enum
 
+class StatutColis(str, Enum):
+    CREATION = "CREATION"
+    COLLECTE = "COLLECTE"
+    STOCKAGE = "STOCKAGE"
+    TRANSIT = "TRANSIT"
+    LIVRAISON = "LIVRAISON"
 
-class ColisStatus(str, Enum):
-    CREATED = "created"
-    COLLECTED = "collected"
-    IN_STOCK = "in_stock"
-    IN_TRANSIT = "in_transit"
-    DELIVERED = "delivered"
-
-
-class Priority(str, Enum):
-    LOW = "low"
-    NORMAL = "normal"
-    HIGH = "high"
+class PrioriteColis(str, Enum):
+    BASSE = "BASSE"
+    NORMALE ="NORMALE"
+    HAUTE = "HAUTE"
