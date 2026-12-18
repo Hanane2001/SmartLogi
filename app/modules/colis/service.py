@@ -72,3 +72,17 @@ class ColisService:
         if colis.id_zone != livreur.id_zone:
             raise ValueError("Le livreur et le colis doivent appartenir a la meme zone")
         return ColisRepository.update(db, colis, {"id_livreur": id_livreur})
+
+    @staticmethod
+    def update_statut(db: Session, colis_id: int, statut: StatutColis):
+        try:
+            colis = ColisService.get_colis(db, colis_id)
+            colis.statut = statut
+            historique = HistoriqueLivraison(id_colis=colis.id, statut=statut, commentaire=f"Changement du statut vers {statut.value}")
+            db.add(historique)
+            db.commit()
+            db.refresh(colis)
+            return colis
+        except Exception:
+            db.rollback()
+            raise

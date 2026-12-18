@@ -34,3 +34,10 @@ class ColisRepository:
     def delete(db: Session, colis: Colis):
         db.delete(colis)
         db.commit()
+
+    @staticmethod
+    def update_statut(db: Session, colis: Colis, statut):
+        colis.statut = statut
+        db.commit()
+        db.refresh(colis)
+        return colis

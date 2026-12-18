@@ -35,3 +35,6 @@ class ColisResponse(BaseModel):
 
 class AffectationLivreur(BaseModel):
     id_livreur: int = Field(gt=0)
+
+class ColisStatutUpdate(BaseModel):
+    statut: StatutColis
