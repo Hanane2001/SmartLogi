@@ -32,3 +32,6 @@ class ColisResponse(BaseModel):
     chemin_preuve_livraison: str | None
     date_creation: datetime
     model_config = ConfigDict(from_attributes=True)
+
+class AffectationLivreur(BaseModel):
+    id_livreur: int = Field(gt=0)

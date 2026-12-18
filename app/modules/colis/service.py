@@ -62,3 +62,13 @@ class ColisService:
         colis = ColisService.get_colis(db, colis_id)
         ColisRepository.delete(db, colis)
         return True
+
+    @staticmethod
+    def affecter_livreur(db: Session, colis_id: int, id_livreur: int):
+        colis = ColisService.get_colis(db, colis_id)
+        livreur = LivreurRepository.get_by_id(db, id_livreur)
+        if not livreur:
+            raise ValueError("Livreur introuvable")
+        if colis.id_zone != livreur.id_zone:
+            raise ValueError("Le livreur et le colis doivent appartenir a la meme zone")
+        return ColisRepository.update(db, colis, {"id_livreur": id_livreur})

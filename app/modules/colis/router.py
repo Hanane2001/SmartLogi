@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.core.database import get_db
-from app.modules.colis.schemas import ColisCreate, ColisUpdate, ColisResponse
+from app.modules.colis.schemas import ColisCreate, ColisUpdate, ColisResponse, AffectationLivreur
 from app.modules.colis.service import ColisService
 
 router = APIRouter(prefix="/colis", tags=["Colis"])
@@ -38,6 +38,15 @@ def update_colis(colis_id: int, data: ColisUpdate, db: Session = Depends(get_db)
     except ValueError as e:
         raise HTTPException(status_code=404, detail=str(e))
 
+@router.put("/{colis_id}/affectation", response_model=ColisResponse)
+def affecter_livreur(colis_id: int, data: AffectationLivreur, db: Session = Depends(get_db)):
+    try:
+        return ColisService.affecter_livreur(db, colis_id, data.id_livreur)
+    except ValueError as e:
+        message = str(e)
+        code = 400 if "même zone" in message else 404
+        raise HTTPException(status_code=code, detail=message)
+    
 @router.delete("/{colis_id}")
 def delete_colis(colis_id: int, db: Session = Depends(get_db)):
     try:
