@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from app.modules.zones.router import router as zones_router
+from app.modules.livreurs.router import router as livreurs_router
 
 router = APIRouter()
 
@@ -11,3 +12,4 @@ def health_check():
     }
 
 router.include_router(zones_router)
+router.include_router(livreurs_router)
