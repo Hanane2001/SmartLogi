@@ -1,4 +1,5 @@
 from fastapi import APIRouter
+from app.modules.zones.router import router as zones_router
 
 router = APIRouter()
 
@@ -8,3 +9,5 @@ def health_check():
         "status": "success",
         "message": "smartlogi api is running"
     }
+
+router.include_router(zones_router)
